@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pickleball Group Selection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+    #loading {
+      font-size: 24px;
+      display: none;
+    }
+    #result {
+      font-size: 32px;
+      font-weight: bold;
+      margin-top: 30px;
+      display: none;
+    }
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎾 Pickleball Group</h1>
+
+  <button id="startBtn" onclick="startSelection()">Get My Group</button>
+
+  <div id="loading">Selecting your group… ⏳</div>
+  <div id="result"></div>
+
+  <script>
+    function startSelection() {
+      document.getElementById("startBtn").style.display = "none";
+      document.getElementById("loading").style.display = "block";
+
+      const groups = ["Group 1 🟥", "Group 2 🟦", "Group 3 🟨", "Group 4 🟩"];
+      const chosenGroup = groups[Math.floor(Math.random() * groups.length)];
+
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").innerHTML =
+          "You are in<br><br>" + chosenGroup;
+      }, 2000); // 2 seconds loading
+    }
+  </script>
+
+</body>
+</html>
